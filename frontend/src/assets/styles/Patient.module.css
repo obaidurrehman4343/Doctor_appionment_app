@@ -1,0 +1,153 @@
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.loading, .error, .noData, .success {
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.2rem;
+}
+.error { color: #e76f51; }
+.success { color: #2a9d8f; }
+
+/* Doctor Detail */
+.doctorDetailHeader {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+.detailImage {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.specialization {
+  color: #2a9d8f;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+/* Availability slots */
+.availabilitySection {
+  background: #f9f9f9;
+  padding: 2rem;
+  border-radius: 16px;
+}
+.slotGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+.slotBtn {
+  padding: 0.6rem 1.2rem;
+  border: 2px solid #2a9d8f;
+  background: white;
+  color: #2a9d8f;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.slotBtn.selected {
+  background: #2a9d8f;
+  color: white;
+}
+.bookingForm {
+  margin-top: 1.5rem;
+}
+.bookBtn {
+  background: #2a9d8f;
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 40px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* My Appointments */
+.appointmentList {
+  display: grid;
+  gap: 1.5rem;
+}
+.appointmentCard {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.appointmentCard.pending { border-left: 5px solid #f4a261; }
+.appointmentCard.approved { border-left: 5px solid #2a9d8f; }
+.appointmentCard.completed { border-left: 5px solid #6c757d; }
+.appointmentCard.cancelled { border-left: 5px solid #e76f51; opacity: 0.8; }
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.status {
+  padding: 0.3rem 1rem;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.status.pending { background: #f4a26133; color: #b85e00; }
+.status.approved { background: #2a9d8f33; color: #1f6d63; }
+.status.completed { background: #6c757d33; color: #3d4248; }
+.status.cancelled { background: #e76f5133; color: #a14a33; }
+.cancelBtn {
+  background: #e76f51;
+  color: white;
+  border: none;
+  padding: 0.5rem 1.5rem;
+  border-radius: 40px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+/* Profile & Change Password */
+.profileForm {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.formGroup {
+  margin-bottom: 1.2rem;
+}
+.formGroup label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #264653;
+}
+.formGroup input,
+.formGroup select,
+.formGroup textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+.formGroup small {
+  display: block;
+  color: #6c757d;
+  margin-top: 0.2rem;
+}
+.saveBtn {
+  background: #2a9d8f;
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 40px;
+  font-weight: 600;
+  cursor: pointer;
+}

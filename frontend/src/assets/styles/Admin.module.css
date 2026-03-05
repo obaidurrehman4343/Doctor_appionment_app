@@ -1,0 +1,671 @@
+/* Admin.module.css */
+
+/* ---------- Login Page ---------- */
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(38,70,83,0.9) 0%, rgba(42,157,143,0.9) 100%);
+  z-index: 1;
+}
+
+.formCard {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2.5rem 3rem;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  width: 100%;
+  max-width: 420px;
+  backdrop-filter: blur(10px);
+}
+
+.formCard h2 {
+  text-align: center;
+  color: #264653;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+}
+
+.formCard input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  margin: 0.7rem 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border 0.3s;
+}
+
+.formCard input:focus {
+  outline: none;
+  border-color: #2a9d8f;
+  box-shadow: 0 0 0 3px rgba(42,157,143,0.1);
+}
+
+.formCard button {
+  width: 100%;
+  padding: 0.9rem;
+  margin: 1.5rem 0 0.5rem;
+  background: #2a9d8f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.formCard button:hover:not(:disabled) {
+  background: #21867a;
+}
+
+.formCard button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #e76f51;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+/* ---------- Dashboard Layout ---------- */
+.dashboardContainer {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f4f9f9;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  background: linear-gradient(180deg, #1e3a47 0%, #15323d 100%);
+  color: white;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+
+
+.sidebar h2 {
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  border-bottom: 2px solid rgba(255,255,255,0.15);
+  padding-bottom: 1rem;
+  color: #e9c46a;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  margin: 0.5rem 0;
+}
+.sidebarFooter {
+  padding-top: 2rem;
+}
+
+.sidebarFooter button {
+  width: 100%;
+  padding: 0.8rem;
+  background: #e76f51;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.sidebarFooter button:hover {
+  background: #d65a3d;
+}
+
+.sidebar a {
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 10px;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+
+.sidebar a:hover {
+  background: rgba(255,255,255,0.1);
+  transform: translateX(5px);
+}
+
+.sidebar a.active {
+  background: #2a9d8f;
+  color: white;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.sidebar a svg {
+  font-size: 1.3rem;
+}
+
+/* Main Content */
+.mainContent {
+  flex: 1;
+  padding: 2rem 2.5rem;
+  overflow-y: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e0e7e9;
+}
+
+.header h1 {
+  color: #264653;
+  font-size: 2.2rem;
+  font-weight: 600;
+}
+
+.logoutBtn {
+  background: #e76f51;
+  color: white;
+  border: none;
+  padding: 0.7rem 2rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background 0.3s;
+  box-shadow: 0 4px 6px rgba(231,111,81,0.3);
+}
+
+.logoutBtn:hover {
+  background: #d45d3e;
+}
+
+/* Stats Cards (optional, can be removed if not used) */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.8rem;
+  margin-bottom: 3rem;
+}
+
+.statCard {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: center;
+}
+
+.statCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+}
+
+.statCard h3 {
+  color: #264653;
+  margin-bottom: 0.8rem;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.statCard p {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2a9d8f;
+}
+
+/* ---------- Doctor List (Grid View) ---------- */
+.doctorListContainer {
+  padding: 1rem 0;
+}
+
+.listHeader {
+  display: flex;
+  justify-content: space-between; /* keeps title left, button right */
+  align-items: center;
+  margin-bottom: 2rem;
+  width: 100%;        /* make sure it uses full width */
+  padding: 0;         /* remove extra padding */
+  box-sizing: border-box;
+}
+
+.listHeader h2 {
+  color: #264653;
+  font-size: 1.8rem;
+}
+
+.addBtn {
+  background: #2a9d8f;
+  color: white;
+  padding: 0.5rem 1rem; /* smaller padding */
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 3px 6px rgba(42,157,143,0.3);
+  transition: background 0.3s;
+  width: auto;
+  padding: 0.4rem 1rem;
+  margin: 0;    /* auto width so it shrinks */
+}
+
+.addBtn:hover {
+  background: #21867a;
+}
+
+.doctorGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Doctor Card */
+.doctorCard {
+   background: white;
+  border-radius: 16px;
+  padding: 1.5rem 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.doctorCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+}
+
+.doctorImage {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #2a9d8f;
+  margin-bottom: 0.8rem;
+}
+
+.cardHeader {
+  padding: 1rem 1rem 0.5rem;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+.cardHeader h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #264653;
+}
+/* Card info (minimal) */
+.cardInfo {
+  text-align: center;
+}
+
+.cardInfo h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+  color: #264653;
+}
+
+.specialization {
+  color: #2a9d8f;
+  font-weight: 500;
+  margin: 0.25rem 0;
+  font-size: 0.95rem;
+}
+
+.experience {
+  color: #6c757d;
+  font-size: 0.85rem;
+  margin: 0.25rem 0;
+}
+
+.fee {
+  font-weight: 600;
+  color: #264653;
+  margin: 0.5rem 0 0.2rem;
+  font-size: 1rem;
+}
+
+/* Card actions (Edit, Delete, Details) */
+.cardActions {
+  display: flex;
+  justify-content: space-around;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-top: 1px solid #eee;
+  margin-top: auto;
+}
+
+.cardActions a,
+.cardActions button {
+  padding: 0.4rem 1rem;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  text-decoration: none;
+  text-align: center;
+  flex: 0 1 auto;
+  min-width: 70px;
+}
+
+.editBtn {
+  background: #2a9d8f;
+  color: white;
+}
+
+.deleteBtn {
+  background: #e76f51;
+  color: white;
+}
+
+.viewBtn {
+  background: #3498db;
+  color: white;
+}
+
+/* ---------- Modal Styles ---------- */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modalContent {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.closeBtn {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #6c757d;
+}
+
+.closeBtn:hover {
+  color: #264653;
+}
+
+.modalBody {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.modalImage {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.modalInfo {
+  flex: 1;
+  min-width: 250px;
+}
+
+.modalInfo p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  color: #264653;
+}
+
+.modalInfo strong {
+  font-weight: 600;
+  color: #1e3a47;
+  min-width: 130px;
+  display: inline-block;
+}
+
+/* ---------- Add/Edit Doctor Forms ---------- */
+.formContainer {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.formContainer h2 {
+  color: #264653;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  border-bottom: 2px solid #e9c46a;
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup label {
+  font-weight: 600;
+  color: #264653;
+  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.formGroup input,
+.formGroup select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border 0.3s;
+}
+
+.formGroup input:focus,
+.formGroup select:focus {
+  outline: none;
+  border-color: #2a9d8f;
+  box-shadow: 0 0 0 3px rgba(42,157,143,0.1);
+}
+
+.formGroup small {
+  font-size: 0.75rem;
+  color: #6c757d;
+  margin-top: 0.2rem;
+}
+
+/* Checkbox alignment */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  color: #264653;
+  margin-top: 1.5rem; /* Align with other inputs */
+}
+
+/* Image preview */
+.imagePreview {
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.imagePreview img {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  max-width: 100%;
+  max-height: 150px;
+}
+
+.submitBtn {
+  background: #2a9d8f;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 40px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 1rem;
+  align-self: flex-start;
+  min-width: 160px;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: #21867a;
+}
+
+.submitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Utilities ---------- */
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: #6c757d;
+  font-size: 1.2rem;
+}
+
+.noData {
+  text-align: center;
+  padding: 2rem;
+  color: #6c757d;
+  font-size: 1.2rem;
+}
+/* Replace or add these rules */
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  border-bottom: 1px dotted #e0e7e9;
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.3rem;
+}
+
+.detailLabel {
+  font-weight: 600;
+  color: #264653;
+  width: 120px;         /* Fixed width for consistency */
+  text-align: right;    /* Align colon to the right */
+  padding-right: 10px;  /* Extra space after label */
+  box-sizing: border-box;
+}
+
+.detailRow span:last-child {
+  color: #1e3a47;
+  text-align: left;
+  flex: 1;              /* Take remaining space */
+}
+
+/* ---------- Responsive Design ---------- */
+@media (max-width: 768px) {
+  .dashboardContainer {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    padding: 1rem;
+  }
+  .sidebar h2 {
+    margin-bottom: 1rem;
+  }
+  .sidebar ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .sidebar li {
+    margin: 0;
+  }
+  .mainContent {
+    padding: 1.5rem;
+  }
+  .header h1 {
+    font-size: 1.8rem;
+  }
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+  .doctorGrid {
+    grid-template-columns: 1fr;
+  }
+  .formContainer {
+    padding: 1rem;
+  }
+  .modalBody {
+    flex-direction: column;
+    align-items: center;
+  }
+  .modalImage {
+    width: 150px;
+    height: 150px;
+  }
+  .cardActions {
+    flex-wrap: wrap;
+  }
+}
